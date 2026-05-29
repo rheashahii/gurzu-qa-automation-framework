@@ -1,0 +1,16 @@
+{
+  "name": "gurzu-qa-automation-framework",
+  "version": "1.0.0",
+  "description": "Reusable Cypress QA automation framework using Page Object Model.",
+  "private": true,
+  "scripts": {
+    "cy:open": "cypress open",
+    "cy:run": "cypress run",
+    "test:smoke": "cypress run --spec \"cypress/e2e/smoke/**/*.cy.js\"",
+    "test:regression": "cypress run --spec \"cypress/e2e/regression/**/*.cy.js\""
+  },
+  "devDependencies": {
+    "cypress": "^13.17.0",
+    "dotenv": "^16.4.7"
+  }
+}
