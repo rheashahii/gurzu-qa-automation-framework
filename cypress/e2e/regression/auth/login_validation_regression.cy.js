@@ -1,6 +1,8 @@
-import LoginPage from '../../pages/LoginPage';
+import LoginPage from '../../../pages/LoginPage';
 
-describe('Login Regression Test', () => {
+// Regression tests cover validations, edge cases, and behavior that must not break.
+// Add tests here when a bug is fixed or a feature needs deeper coverage.
+describe('Login Validation Regression Test', () => {
   it('shows an error for invalid credentials', () => {
     LoginPage.visit();
     LoginPage.login('invalid-user@example.com', 'wrong-password');

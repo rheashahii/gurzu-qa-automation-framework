@@ -1,11 +1,14 @@
-import LoginPage from '../../pages/LoginPage';
+import LoginPage from '../../../pages/LoginPage';
+import DashboardPage from '../../../pages/DashboardPage';
 
+// Smoke tests verify that the most important application paths are usable.
+// Keep them short so they can run on every push and pull request.
 describe('Login Smoke Test', () => {
   it('allows a valid user to log in', () => {
     cy.login();
 
-    // Update this assertion to match the dashboard URL or landing page in your project.
-    cy.url().should('not.include', '/login');
+    // Update DashboardPage.assertLoaded() if your project uses a specific dashboard URL.
+    DashboardPage.assertLoaded();
   });
 
   it('loads the login page with required fields', () => {
