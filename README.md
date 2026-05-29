@@ -1,6 +1,6 @@
 # Gurzu QA Automation Framework
 
-Reusable Cypress QA automation framework for web projects. It follows Page Object Model so test steps stay readable and UI selectors stay easy to maintain.
+Reusable Cypress QA automation framework for Gurzu QA team with POM, smoke tests, regression tests, fixtures, and documentation.
 
 ## Tech Stack
 

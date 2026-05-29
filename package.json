@@ -1,7 +1,7 @@
 {
   "name": "gurzu-qa-automation-framework",
   "version": "1.0.0",
-  "description": "Reusable Cypress QA automation framework using Page Object Model.",
+  "description": "Reusable Cypress QA automation framework for Gurzu QA team with POM, smoke tests, regression tests, fixtures, and documentation.",
   "private": true,
   "scripts": {
     "cy:open": "cypress open",
