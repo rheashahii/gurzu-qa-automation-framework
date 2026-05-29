@@ -4,7 +4,7 @@ require('dotenv').config();
 module.exports = defineConfig({
   e2e: {
     baseUrl: process.env.BASE_URL || 'https://example.com',
-    specPattern: 'cypress/e2e/**/*.cy.js',
+    specPattern: ['cypress/e2e/**/*.cy.js', 'cypress/api/**/*.cy.js'],
     supportFile: 'cypress/support/e2e.js',
     fixturesFolder: 'cypress/fixtures',
     screenshotsFolder: 'screenshots',
@@ -17,6 +17,7 @@ module.exports = defineConfig({
       openMode: 0
     },
     env: {
+      API_BASE_URL: process.env.API_BASE_URL || process.env.BASE_URL,
       TEST_EMAIL: process.env.TEST_EMAIL,
       TEST_PASSWORD: process.env.TEST_PASSWORD
     },

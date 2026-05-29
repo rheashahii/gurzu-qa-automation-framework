@@ -27,6 +27,7 @@ Reusable Cypress QA automation framework for Gurzu QA team with POM, smoke tests
 
    ```text
    BASE_URL=https://your-app-url.com
+   API_BASE_URL=https://your-app-url.com/api
    TEST_EMAIL=qa@example.com
    TEST_PASSWORD=your-password
    ```
@@ -57,8 +58,17 @@ Run regression tests:
 npm run test:regression
 ```
 
+Run API tests:
+
+```bash
+npm run test:api
+```
+
 ## Folder Usage
 
+- `cypress/api`: API tests that use `cy.request` without browser UI interactions.
+- `cypress/api/auth`: API tests for authentication endpoints.
+- `cypress/api/health`: API health checks and lightweight backend availability tests.
 - `cypress/e2e/smoke`: Fast checks for the most important application paths.
 - `cypress/e2e/smoke/auth`: Smoke tests for authentication flows such as login.
 - `cypress/e2e/smoke/navigation`: Smoke tests for high-value navigation checks.
@@ -69,10 +79,32 @@ npm run test:regression
 - `cypress/fixtures`: Static test data such as users, API payloads, and mock responses.
 - `cypress/pages`: Page Object Model classes. Keep selectors and page actions here.
 - `cypress/support`: Cypress support files and custom commands.
-- `cypress/utils`: Reusable helper functions and test data builders.
+- `cypress/utils`: Reusable helper functions, API helpers, and test data builders.
 - `docs`: Project documentation and QA onboarding guides.
 - `reports`: Test report output when reporting tools are added.
 - `screenshots`: Cypress screenshots from failed tests or manual captures.
+
+## API Testing
+
+API tests live under `cypress/api` and use reusable helper methods from `cypress/utils/apiHelpers.js`.
+
+```text
+cypress/api/
+├── auth/
+│   └── login_api.cy.js
+└── health/
+    └── health_check.cy.js
+```
+
+Use `API_BASE_URL` in `.env` when the API URL is different from the web app URL. If `API_BASE_URL` is not set, the framework falls back to `BASE_URL`.
+
+Reusable helpers:
+
+- `apiRequest`: Generic wrapper around `cy.request`.
+- `loginByApi`: Sends a login request to `/auth/login`.
+- `healthCheck`: Sends a health request to `/health`.
+
+Update endpoint paths and expected response assertions to match each project API contract.
 
 ## E2E Structure
 
